@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+
+<title>Resultado Online • Resultados RJ</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bg:#07111f;
+    --card:#101d2f;
+    --card2:#172840;
+    --border:#29405b;
+    --green:#00e676;
+    --green2:#00c853;
+    --yellow:#ffd740;
+    --red:#ff5252;
+    --text:#fff;
+    --muted:#91a2b8;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial,Helvetica,sans-serif;
+    color:var(--text);
+    background:
+        radial-gradient(circle at top,#1a3653 0,#07111f 48%);
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(7,17,31,.97);
+    border-bottom:1px solid var(--border);
+    backdrop-filter:blur(10px);
+}
+
+.header{
+    max-width:1200px;
+    margin:auto;
+    padding:17px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo h1{
+    color:var(--green);
+    font-size:28px;
+}
+
+.logo p{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:4px;
+}
+
+.online{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    color:var(--green);
+    font-size:13px;
+}
+
+.dot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 12px var(--green);
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.toolbar{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+
+button{
+    border:0;
+    border-radius:9px;
+    padding:12px 17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.btn-green{
+    background:var(--green2);
+    color:#001d0a;
+}
+
+.btn-dark{
+    background:var(--card2);
+    color:white;
+    border:1px solid var(--border);
+}
+
+.search{
+    flex:1;
+    min-width:220px;
+    padding:12px 15px;
+    border-radius:9px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:white;
+    outline:none;
+}
+
+.search:focus{
+    border-color:var(--green);
+}
+
+.status{
+    padding:15px;
+    border-radius:11px;
+    background:var(--card);
+    border:1px solid var(--border);
+    margin-bottom:18px;
+}
+
+.success{color:var(--green)}
+.loading{color:var(--yellow)}
+.error{color:var(--red)}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.info{
+    background:linear-gradient(145deg,var(--card),#0b1728);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:17px;
+}
+
+.info small{
+    display:block;
+    color:var(--muted);
+    margin-bottom:7px;
+}
+
+.info strong{
+    color:var(--green);
+    font-size:20px;
+}
+
+.fonte{
+    margin-bottom:18px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.fonte b{
+    color:var(--green);
+}
+
+.sorteio{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+    margin-bottom:18px;
+}
+
+.sorteio-top{
+    padding:15px 18px;
+    background:linear-gradient(
+        90deg,
+        var(--card2),
+        var(--card)
+    );
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.sorteio-top h2{
+    color:var(--green);
+    font-size:19px;
+}
+
+.badge{
+    padding:6px 10px;
+    border-radius:20px;
+    background:#263b56;
+    color:#dbe5ef;
+    font-size:12px;
+}
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    min-width:700px;
+    border-collapse:collapse;
+}
+
+th{
+    background:#0c1828;
+    color:var(--muted);
+    font-size:11px;
+    text-transform:uppercase;
+}
+
+th,td{
+    padding:13px 9px;
+    text-align:center;
+    border-bottom:1px solid var(--border);
+}
+
+tr:last-child td{
+    border-bottom:0;
+}
+
+.milhar{
+    color:var(--green);
+    font-size:18px;
+    font-weight:bold;
+}
+
+.bicho{
+    color:var(--yellow);
+    font-weight:bold;
+}
+
+.empty{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:35px;
+    text-align:center;
+    color:var(--muted);
+}
+
+.footer{
+    text-align:center;
+    padding:25px;
+    color:#687b91;
+    font-size:12px;
+}
+
+@media(max-width:800px){
+    .info-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:500px){
+
+    .container{
+        padding:12px;
+    }
+
+    .header{
+        padding:15px 12px;
+    }
+
+    .logo h1{
+        font-size:22px;
+    }
+
+    .toolbar{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+    }
+
+    .search{
+        grid-column:1/-1;
+    }
+
+    .info strong{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header">
+
+    <div class="logo">
+
+        <h1>🐯 Resultado Online</h1>
+
+        <p>
+            Resultados do Rio • Atualização automática
+        </p>
+
+    </div>
+
+    <div class="online">
+        <span class="dot"></span>
+        ONLINE
+    </div>
+
+</div>
+</header>
+
+
+<main class="container">
+
+<div class="toolbar">
+
+    <button
+        class="btn-green"
+        onclick="atualizar()">
+        🔄 Atualizar
+    </button>
+
+    <button
+        class="btn-dark"
+        onclick="abrirOClick()">
+        🌐 OClick
+    </button>
+
+    <button
+        class="btn-dark"
+        onclick="abrirResultadoFacil()">
+        🌐 Resultado Rio
+    </button>
+
+    <button
+        class="btn-dark"
+        onclick="limparCache()">
+        🗑 Limpar
+    </button>
+
+    <input
+        id="busca"
+        class="search"
+        type="search"
+        placeholder="🔎 Buscar milhar, grupo, bicho..."
+        oninput="filtrar()">
+
+</div>
+
+
+<div class="status">
+    <div id="status">
+        Aguardando atualização...
+    </div>
+</div>
+
+
+<div class="info-grid">
+
+    <div class="info">
+        <small>📅 Data</small>
+        <strong id="data">--/--/----</strong>
+    </div>
+
+    <div class="info">
+        <small>🕐 Atualização</small>
+        <strong id="hora">--:--</strong>
+    </div>
+
+    <div class="info">
+        <small>🏆 Extrações</small>
+        <strong id="extracoes">0</strong>
+    </div>
+
+    <div class="info">
+        <small>🔢 Prêmios</small>
+        <strong id="premios">0</strong>
+    </div>
+
+</div>
+
+
+<div class="fonte">
+    Fonte principal:
+    <b>OClick • Rio de Janeiro</b>
+</div>
+
+
+<section id="lista">
+
+    <div class="empty">
+
+        Clique em
+        <b>🔄 Atualizar</b>
+        para consultar os resultados do Rio.
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer class="footer">
+    Resultado Online • Painel informativo de resultados do Rio
+</footer>
+
+
+<script>
+
+const OCLICK =
+"https://www.oclick.com.br/resultados";
+
+const RESULTADO_FACIL =
+"https://www.resultadofacil.com.br/resultado-do-jogo-do-bicho/rj";
+
+
+function leitor(url){
+    return "https://r.jina.ai/" + url;
+}
+
+
+let dados = null;
+
+
+function esc(valor){
+
+    return String(valor ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+function dataHoje(){
+
+    return new Date().toLocaleDateString(
+        "pt-BR"
+    );
+
+}
+
+
+function horaAtual(){
+
+    return new Date().toLocaleTimeString(
+        "pt-BR",
+        {
+            hour:"2-digit",
+            minute:"2-digit"
+        }
+    );
+
+}
+
+
+function numero4(valor){
+
+    const n =
+        String(valor || "")
+        .replace(/\D/g,"");
+
+    if(!n){
+        return "";
+    }
+
+    return n.slice(-4).padStart(4,"0");
+
+}
+
+
+const BICHOS = [
+
+    "",
+    "Avestruz",
+    "Águia",
+    "Burro",
+    "Borboleta",
+    "Cachorro",
+    "Cabra",
+    "Carneiro",
+    "Camelo",
+    "Cobra",
+    "Coelho",
+    "Cavalo",
+    "Elefante",
+    "Galo",
+    "Gato",
+    "Jacaré",
+    "Leão",
+    "Macaco",
+    "Porco",
+    "Pavão",
+    "Peru",
+    "Touro",
+    "Tigre",
+    "Urso",
+    "Veado"
+
+];
+
+
+function bichoGrupo(grupo){
+
+    const g =
+        parseInt(
+            String(grupo || "")
+            .replace(/\D/g,""),
+            10
+        );
+
+    if(
+        Number.isInteger(g) &&
+        g >= 1 &&
+        g <= 25
+    ){
+        return BICHOS[g];
+    }
+
+    return "";
+}
+
+
+function interpretarTexto(texto){
+
+    const linhas =
+        texto
+        .split("\n")
+        .map(x => x.trim())
+        .filter(Boolean);
+
+    const resultados = [];
+
+    let horarioAtual = null;
+    let premiosAtual = [];
+
+
+    function finalizar(){
+
+        if(
+            horarioAtual &&
+            premiosAtual.length
+        ){
+
+            resultados.push({
+
+                horario:horarioAtual,
+
+                banca:"RJ",
+
+                premios:
+                    premiosAtual.slice()
+
+            });
+
+        }
+
+        premiosAtual = [];
+
+    }
+
+
+    for(
+        let i=0;
+        i<linhas.length;
+        i++
+    ){
+
+        const linha =
+            linhas[i];
+
+
+        const horario =
+            linha.match(
+                /\b([01]?\d|2[0-3])\s*[hH](?:\s*(?:[0-5]\d))?\b/
+            );
+
+
+        if(horario){
+
+            finalizar();
+
+            horarioAtual =
+                horario[1].padStart(2,"0") +
+                ":00";
+
+        }
+
+
+        const numeros =
+            linha.match(
+                /\b\d{4}\b/g
+            );
+
+
+        if(
+            horarioAtual &&
+            numeros &&
+            numeros.length
+        ){
+
+            numeros.forEach(num => {
+
+                if(
+                    premiosAtual.length >= 10
+                ){
+                    return;
+                }
+
+
+                const milhar =
+                    numero4(num);
+
+
+                const dezena =
+                    milhar.slice(-2);
+
+
+                premiosAtual.push({
+
+                    premio:
+                        premiosAtual.length + 1,
+
+                    milhar,
+
+                    centena:
+                        milhar.slice(-3),
+
+                    dezena,
+
+                    grupo:"",
+
+                    bicho:""
+
+                });
+
+            });
+
+        }
+
+    }
+
+
+    finalizar();
+
+    return resultados;
+
+}
+
+
+async function consultarOClick(){
+
+    const resposta =
+        await fetch(
+            leitor(OCLICK) +
+            "?t=" +
+            Date.now(),
+            {
+                method:"GET",
+                cache:"no-store"
+            }
+        );
+
+
+    if(!resposta.ok){
+
+        throw new Error(
+            "OClick HTTP " +
+            resposta.status
+        );
+
+    }
+
+
+    const texto =
+        await resposta.text();
+
+
+    if(!texto){
+
+        throw new Error(
+            "OClick retornou conteúdo vazio."
+        );
+
+    }
+
+
+    const resultados =
+        interpretarTexto(texto);
+
+
+    if(!resultados.length){
+
+        throw new Error(
+            "Não foi possível identificar os resultados do OClick."
+        );
+
+    }
+
+
+    return {
+
+        sucesso:true,
+
+        fonte:"OClick",
+
+        regiao:"Rio de Janeiro",
+
+        estado:"RJ",
+
+        data:dataHoje(),
+
+        resultados
+
+    };
+
+}
+
+
+async function atualizar(){
+
+    const status =
+        document.getElementById("status");
+
+
+    status.innerHTML =
+        '<span class="loading">' +
+        '⏳ Consultando resultados do Rio...' +
+        '</span>';
+
+
+    try{
+
+        dados =
+            await consultarOClick();
+
+        salvar();
+
+        mostrar();
+
+
+        status.innerHTML =
+            '<span class="success">' +
+            '✅ Resultados do Rio atualizados pelo OClick.' +
+            '</span>';
+
+
+    }catch(erro){
+
+        console.error(
+            "Erro OClick:",
+            erro
+        );
+
+
+        const salvo =
+            carregar();
+
+
+        if(salvo){
+
+            dados = salvo;
+
+            mostrar();
+
+
+            status.innerHTML =
+                '<span class="loading">' +
+                '⚠️ OClick não respondeu. ' +
+                'Exibindo o último resultado do Rio salvo.' +
+                '</span>';
+
+        }else{
+
+            status.innerHTML =
+                '<span class="error">' +
+                '❌ Não foi possível obter os resultados do Rio automaticamente.' +
+                '</span>';
+
+        }
+
+    }
+
+}
+
+
+function mostrar(){
+
+    if(!dados){
+        return;
+    }
+
+
+    document.getElementById("data")
+        .textContent =
+        dados.data || dataHoje();
+
+
+    document.getElementById("hora")
+        .textContent =
+        horaAtual();
+
+
+    const lista =
+        Array.isArray(dados.resultados)
+        ? dados.resultados
+        : [];
+
+
+    document.getElementById("extracoes")
+        .textContent =
+        lista.length;
+
+
+    let total = 0;
+
+
+    lista.forEach(item => {
+
+        if(
+            Array.isArray(item.premios)
+        ){
+
+            total +=
+                item.premios.length;
+
+        }
+
+    });
+
+
+    document.getElementById("premios")
+        .textContent =
+        total;
+
+
+    renderizar(lista);
+
+}
+
+
+function renderizar(lista){
+
+    const area =
+        document.getElementById("lista");
+
+
+    if(!lista.length){
+
+        area.innerHTML =
+            '<div class="empty">' +
+            'Nenhum resultado do Rio encontrado.' +
+            '</div>';
+
+        return;
+
+    }
+
+
+    area.innerHTML =
+        lista.map(item => {
+
+            const premios =
+                Array.isArray(item.premios)
+                ? item.premios
+                : [];
+
+
+            return `
+
+            <article class="sorteio">
+
+                <div class="sorteio-top">
+
+                    <h2>
+                        🕐
+                        ${esc(
+                            item.horario || "N/D"
+                        )}
+                    </h2>
+
+                    <span class="badge">
+                        🇧🇷 RJ
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Prêmio</th>
+                                <th>Milhar</th>
+                                <th>Centena</th>
+                                <th>Dezena</th>
+                                <th>Grupo</th>
+                                <th>Bicho</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        ${
+                            premios.map(p => {
+
+                                const milhar =
+                                    numero4(
+                                        p.milhar
+                                    );
+
+
+                                const grupo =
+                                    p.grupo || "";
+
+
+                                const bicho =
+                                    p.bicho ||
+                                    bichoGrupo(
+                                        grupo
+                                    );
+
+
+                                return `
+
+                                <tr>
+
+                                    <td>
+                                        ${esc(
+                                            p.premio
+                                        )}
+                                    </td>
+
+                                    <td class="milhar">
+                                        ${esc(
+                                            milhar
+                                        )}
+                                    </td>
+
+                                    <td>
+                                        ${esc(
+                                            p.centena ||
+                                            milhar.slice(-3)
+                                        )}
+                                    </td>
+
+                                    <td>
+                                        ${esc(
+                                            p.dezena ||
+                                            milhar.slice(-2)
+                                        )}
+                                    </td>
+
+                                    <td>
+                                        ${esc(
+                                            grupo
+                                        )}
+                                    </td>
+
+                                    <td class="bicho">
+                                        ${esc(
+                                            bicho
+                                        )}
+                                    </td>
+
+                                </tr>
+
+                                `;
+
+                            }).join("")
+                        }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+            `;
+
+        }).join("");
+
+}
+
+
+function filtrar(){
+
+    if(!dados){
+        return;
+    }
+
+
+    const termo =
+        document.getElementById("busca")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    if(!termo){
+
+        renderizar(
+            dados.resultados || []
+        );
+
+        return;
+
+    }
+
+
+    const filtrados =
+        (dados.resultados || [])
+        .map(item => {
+
+            const premios =
+                Array.isArray(item.premios)
+                ? item.premios
+                : [];
+
+
+            const encontrados =
+                premios.filter(p => {
+
+                    const texto = [
+
+                        item.horario,
+                        item.banca,
+                        p.premio,
+                        p.milhar,
+                        p.centena,
+                        p.dezena,
+                        p.grupo,
+                        p.bicho
+
+                    ]
+                    .join(" ")
+                    .toLowerCase();
+
+
+                    return texto.includes(
+                        termo
+                    );
+
+                });
+
+
+            if(encontrados.length){
+
+                return {
+
+                    ...item,
+
+                    premios:
+                        encontrados
+
+                };
+
+            }
+
+
+            return null;
+
+        })
+        .filter(Boolean);
+
+
+    renderizar(filtrados);
+
+}
+
+
+function salvar(){
+
+    try{
+
+        localStorage.setItem(
+            "resultado_online_rj",
+            JSON.stringify(dados)
+        );
+
+    }catch(e){
+
+        console.warn(
+            "Cache indisponível.",
+            e
+        );
+
+    }
+
+}
+
+
+function carregar(){
+
+    try{
+
+        const salvo =
+            localStorage.getItem(
+                "resultado_online_rj"
+            );
+
+
+        return salvo
+            ? JSON.parse(salvo)
+            : null;
+
+    }catch(e){
+
+        return null;
+
+    }
+
+}
+
+
+function limparCache(){
+
+    localStorage.removeItem(
+        "resultado_online_rj"
+    );
+
+
+    dados = null;
+
+
+    document.getElementById("data")
+        .textContent =
+        "--/--/----";
+
+
+    document.getElementById("hora")
+        .textContent =
+        "--:--";
+
+
+    document.getElementById("extracoes")
+        .textContent =
+        "0";
+
+
+    document.getElementById("premios")
+        .textContent =
+        "0";
+
+
+    document.getElementById("lista")
+        .innerHTML =
+        '<div class="empty">' +
+        'Dados locais do Rio removidos.' +
+        '</div>';
+
+
+    document.getElementById("status")
+        .textContent =
+        "Aguardando atualização...";
+
+}
+
+
+function abrirOClick(){
+
+    window.open(
+        OCLICK,
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+}
+
+
+function abrirResultadoFacil(){
+
+    window.open(
+        RESULTADO_FACIL,
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+}
+
+
+window.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        const salvo =
+            carregar();
+
+
+        if(salvo){
+
+            dados = salvo;
+
+            mostrar();
+
+
+            document.getElementById(
+                "status"
+            ).textContent =
+                "📦 Últimos resultados do Rio carregados.";
+
+        }
+
+
+        atualizar();
+
+    }
+);
+
+
+setInterval(
+    atualizar,
+    5 * 60 * 1000
+);
+
+</script>
+
+</body>
+</html>
